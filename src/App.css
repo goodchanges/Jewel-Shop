@@ -1,38 +1,128 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* src/App.css */
+body {
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   min-height: 100vh;
+}
+
+.App {
+  padding: 40px 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.billing-container {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 40px;
+  flex-wrap: wrap;
 }
 
-.App-link {
-  color: #61dafb;
+/* Base Card Styling with smooth transitions */
+.jewelry-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  width: 380px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Gold Theme Accent */
+.jewelry-card:nth-child(1) {
+  border-top: 5px solid #d4af37; /* Metallic Gold */
+}
+
+/* Diamond Theme Accent */
+.jewelry-card:nth-child(2) {
+  border-top: 5px solid #8ee5ee; /* Diamond Blue */
+}
+
+/* Interactive Hover Effect */
+.jewelry-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.jewelry-card h2 {
+  color: #333;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+  font-weight: 400;
+}
+
+/* Input Fields Layout */
+.input-group {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input-group label {
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Interactive Inputs */
+.input-group input {
+  width: 130px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  background-color: #fafafa;
+}
+
+/* Glow effect when typing */
+.jewelry-card:nth-child(1) .input-group input:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+  background-color: white;
+}
+
+.jewelry-card:nth-child(2) .input-group input:focus {
+  border-color: #8ee5ee;
+  box-shadow: 0 0 8px rgba(142, 229, 238, 0.4);
+  background-color: white;
+}
+
+/* Clean Bill Summary Box */
+.bill-summary {
+  margin-top: 30px;
+  background: #fdfdfd;
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid #eee;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.bill-summary p {
+  margin: 10px 0;
+  color: #666;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bill-summary h3 {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 2px dashed #ccc;
+  color: #1a1a1a;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
 }
